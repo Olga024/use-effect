@@ -1,24 +1,21 @@
-import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import { List } from './List';
+import { Details } from './Details';
+import { useCallback, useState } from 'react';
 
 function App() {
+  const [elID, setElID] = useState<number | null>(null);
+
+  const onItemSelect = useCallback((id: number) => {
+    if (id !== elID) {
+      setElID(id);
+    }
+  }, [setElID]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="flex flex-row App">
+      <div className='basis-64 pr-4'><List onItemSelect={onItemSelect} /></div>
+      <div className='basis-64'>{elID && <Details id={elID} />}</div>
     </div>
   );
 }
